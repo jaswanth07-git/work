@@ -1,0 +1,248 @@
+{
+  "total_real_trips": 467861,
+  "overall_avg_duration_min": 10.27,
+  "median_duration_min": 7.78,
+  "p90_duration_min": 17.87,
+  "hourly_profiles": {
+    "0_0": {
+      "avg_dur_min": 9.58,
+      "trip_share_pct": 0.0011,
+      "trip_count": 5
+    },
+    "0_1": {
+      "avg_dur_min": 3.58,
+      "trip_share_pct": 0.0002,
+      "trip_count": 1
+    },
+    "0_2": {
+      "avg_dur_min": 2.18,
+      "trip_share_pct": 0.0002,
+      "trip_count": 1
+    },
+    "0_3": {
+      "avg_dur_min": 8.81,
+      "trip_share_pct": 0.2584,
+      "trip_count": 1209
+    },
+    "0_4": {
+      "avg_dur_min": 8.83,
+      "trip_share_pct": 1.2878,
+      "trip_count": 6025
+    },
+    "0_5": {
+      "avg_dur_min": 8.61,
+      "trip_share_pct": 5.2003,
+      "trip_count": 24330
+    },
+    "0_6": {
+      "avg_dur_min": 8.49,
+      "trip_share_pct": 8.2909,
+      "trip_count": 38790
+    },
+    "0_7": {
+      "avg_dur_min": 8.71,
+      "trip_share_pct": 6.0473,
+      "trip_count": 28293
+    },
+    "0_8": {
+      "avg_dur_min": 9.45,
+      "trip_share_pct": 3.6645,
+      "trip_count": 17145
+    },
+    "0_9": {
+      "avg_dur_min": 10.44,
+      "trip_share_pct": 3.2469,
+      "trip_count": 15191
+    },
+    "0_10": {
+      "avg_dur_min": 10.79,
+      "trip_share_pct": 3.311,
+      "trip_count": 15491
+    },
+    "0_11": {
+      "avg_dur_min": 10.64,
+      "trip_share_pct": 3.5329,
+      "trip_count": 16529
+    },
+    "0_12": {
+      "avg_dur_min": 10.22,
+      "trip_share_pct": 4.4748,
+      "trip_count": 20936
+    },
+    "0_13": {
+      "avg_dur_min": 9.91,
+      "trip_share_pct": 7.8004,
+      "trip_count": 36495
+    },
+    "0_14": {
+      "avg_dur_min": 9.88,
+      "trip_share_pct": 9.1414,
+      "trip_count": 42769
+    },
+    "0_15": {
+      "avg_dur_min": 10.11,
+      "trip_share_pct": 7.129,
+      "trip_count": 33354
+    },
+    "0_16": {
+      "avg_dur_min": 10.37,
+      "trip_share_pct": 5.2926,
+      "trip_count": 24762
+    },
+    "0_17": {
+      "avg_dur_min": 10.48,
+      "trip_share_pct": 4.223,
+      "trip_count": 19758
+    },
+    "0_18": {
+      "avg_dur_min": 10.28,
+      "trip_share_pct": 3.3241,
+      "trip_count": 15552
+    },
+    "0_19": {
+      "avg_dur_min": 10.39,
+      "trip_share_pct": 2.5488,
+      "trip_count": 11925
+    },
+    "0_20": {
+      "avg_dur_min": 10.02,
+      "trip_share_pct": 1.9397,
+      "trip_count": 9075
+    },
+    "0_21": {
+      "avg_dur_min": 9.9,
+      "trip_share_pct": 1.285,
+      "trip_count": 6012
+    },
+    "0_22": {
+      "avg_dur_min": 9.55,
+      "trip_share_pct": 0.2834,
+      "trip_count": 1326
+    },
+    "0_23": {
+      "avg_dur_min": 5.81,
+      "trip_share_pct": 0.0017,
+      "trip_count": 8
+    },
+    "1_0": {
+      "avg_dur_min": 3.53,
+      "trip_share_pct": 0.0006,
+      "trip_count": 3
+    },
+    "1_1": {
+      "avg_dur_min": 3.03,
+      "trip_share_pct": 0.0011,
+      "trip_count": 5
+    },
+    "1_2": {
+      "avg_dur_min": 3.63,
+      "trip_share_pct": 0.0019,
+      "trip_count": 9
+    },
+    "1_3": {
+      "avg_dur_min": 8.55,
+      "trip_share_pct": 0.0276,
+      "trip_count": 129
+    },
+    "1_4": {
+      "avg_dur_min": 7.74,
+      "trip_share_pct": 0.1011,
+      "trip_count": 473
+    },
+    "1_5": {
+      "avg_dur_min": 8.57,
+      "trip_share_pct": 0.2095,
+      "trip_count": 980
+    },
+    "1_6": {
+      "avg_dur_min": 9.82,
+      "trip_share_pct": 0.3059,
+      "trip_count": 1431
+    },
+    "1_7": {
+      "avg_dur_min": 10.5,
+      "trip_share_pct": 0.5606,
+      "trip_count": 2623
+    },
+    "1_8": {
+      "avg_dur_min": 12.2,
+      "trip_share_pct": 0.8201,
+      "trip_count": 3837
+    },
+    "1_9": {
+      "avg_dur_min": 14.11,
+      "trip_share_pct": 1.1662,
+      "trip_count": 5456
+    },
+    "1_10": {
+      "avg_dur_min": 14.44,
+      "trip_share_pct": 1.3895,
+      "trip_count": 6501
+    },
+    "1_11": {
+      "avg_dur_min": 14.53,
+      "trip_share_pct": 1.5128,
+      "trip_count": 7078
+    },
+    "1_12": {
+      "avg_dur_min": 13.53,
+      "trip_share_pct": 1.6157,
+      "trip_count": 7559
+    },
+    "1_13": {
+      "avg_dur_min": 13.08,
+      "trip_share_pct": 1.6227,
+      "trip_count": 7592
+    },
+    "1_14": {
+      "avg_dur_min": 12.77,
+      "trip_share_pct": 1.6193,
+      "trip_count": 7576
+    },
+    "1_15": {
+      "avg_dur_min": 12.72,
+      "trip_share_pct": 1.4521,
+      "trip_count": 6794
+    },
+    "1_16": {
+      "avg_dur_min": 11.78,
+      "trip_share_pct": 1.3267,
+      "trip_count": 6207
+    },
+    "1_17": {
+      "avg_dur_min": 12.08,
+      "trip_share_pct": 1.1146,
+      "trip_count": 5215
+    },
+    "1_18": {
+      "avg_dur_min": 11.67,
+      "trip_share_pct": 0.9687,
+      "trip_count": 4532
+    },
+    "1_19": {
+      "avg_dur_min": 11.03,
+      "trip_share_pct": 0.7511,
+      "trip_count": 3514
+    },
+    "1_20": {
+      "avg_dur_min": 10.76,
+      "trip_share_pct": 0.566,
+      "trip_count": 2648
+    },
+    "1_21": {
+      "avg_dur_min": 10.86,
+      "trip_share_pct": 0.4732,
+      "trip_count": 2214
+    },
+    "1_22": {
+      "avg_dur_min": 10.15,
+      "trip_share_pct": 0.1067,
+      "trip_count": 499
+    },
+    "1_23": {
+      "avg_dur_min": 23.84,
+      "trip_share_pct": 0.0009,
+      "trip_count": 4
+    }
+  }
+}

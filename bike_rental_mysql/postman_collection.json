@@ -1,0 +1,211 @@
+{
+  "info": {
+    "_postman_id": "a1b2c3d4-bike-flow-mysql-v3",
+    "name": "BikeFlow MySQL 8.0 & ML Fleet API (v3)",
+    "description": "Complete API suite verifying MySQL 8.0 storage, Revenue vs Expenses P&L, 2,000-Bike Smart Dispatch, Continuous Wear, Fixed Rs.100 Maintenance, and HTTP 403 Community Rules.",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "variable": [
+    { "key": "baseUrl", "value": "http://localhost:8000" },
+    { "key": "booking_id", "value": "" },
+    { "key": "service_bike_id", "value": "" }
+  ],
+  "item": [
+    {
+      "name": "1. Overview, Corner Weather & Financials (P&L)",
+      "item": [
+        {
+          "name": "Root Health & Fleet Size (2000)",
+          "request": { "method": "GET", "url": "{{baseUrl}}/" },
+          "event": [{ "listen": "test", "script": { "type": "text/javascript", "exec": [
+            "pm.test('200 OK', () => pm.response.to.have.status(200));",
+            "pm.test('Fleet is 2000', () => pm.expect(pm.response.json().fleet_size).to.eql(2000));"
+          ]}}]
+        },
+        {
+          "name": "Customer Corner Weather & Live Clock",
+          "request": { "method": "GET", "url": "{{baseUrl}}/weather/current?city=Hyderabad" },
+          "event": [{ "listen": "test", "script": { "type": "text/javascript", "exec": [
+            "pm.test('Has temp_c & local_time', () => { const d = pm.response.json(); pm.expect(d).to.have.property('temp_c'); pm.expect(d).to.have.property('local_time'); });"
+          ]}}]
+        },
+        {
+          "name": "Executive Dashboard KPIs",
+          "request": { "method": "GET", "url": "{{baseUrl}}/dashboard" }
+        },
+        {
+          "name": "Revenue vs Expenses (Profit / Loss Summary)",
+          "request": { "method": "GET", "url": "{{baseUrl}}/financials/summary" },
+          "event": [{ "listen": "test", "script": { "type": "text/javascript", "exec": [
+            "pm.test('Profit & Loss breakdown present', () => {",
+            "  const d = pm.response.json();",
+            "  pm.expect(d).to.have.property('total_revenue');",
+            "  pm.expect(d).to.have.property('total_expenses');",
+            "  pm.expect(d).to.have.property('profit_sources');",
+            "  pm.expect(d).to.have.property('expense_sources');",
+            "  pm.expect(d).to.have.property('timeline');",
+            "});"
+          ]}}]
+        }
+      ]
+    },
+    {
+      "name": "2. Demand ML & Model Comparison",
+      "item": [
+        {
+          "name": "Model Metrics (hour.csv + bergen.csv)",
+          "request": { "method": "GET", "url": "{{baseUrl}}/models/metrics" }
+        },
+        {
+          "name": "Hourly Demand Forecast (24h — day_offset 0/1/2)",
+          "request": { "method": "GET", "url": "{{baseUrl}}/demand/predict?city=Hyderabad&hours_ahead=24&day_offset=1" }
+        },
+        {
+          "name": "Time Slot Demand Readiness (Next Day)",
+          "request": { "method": "GET", "url": "{{baseUrl}}/demand/slots?city=Hyderabad&day_offset=1" }
+        }
+      ]
+    },
+    {
+      "name": "3. Customer Login, Smart Booking, Return Bike & Admin Verification",
+      "item": [
+        {
+          "name": "Customer Login (Name + Phone)",
+          "request": {
+            "method": "POST",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "body": { "mode": "raw", "raw": "{\n  \"name\": \"Aarav Sharma\",\n  \"phone\": \"+91 98765 43210\"\n}" },
+            "url": "{{baseUrl}}/auth/customer-login"
+          }
+        },
+        {
+          "name": "Get Logged-In Customer Active Bookings (Return Modal)",
+          "request": { "method": "GET", "url": "{{baseUrl}}/bookings/my?user_id=USR101" }
+        },
+        {
+          "name": "Book 150cc Bike (Individual -> Returns Number Plate)",
+          "request": {
+            "method": "POST",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "body": { "mode": "raw", "raw": "{\n  \"user_id\": \"USR101\",\n  \"user_name\": \"Aarav Sharma\",\n  \"phone\": \"+91 98765 43210\",\n  \"user_type\": \"individual\",\n  \"bike_type\": \"150cc\",\n  \"booked_hours\": 3\n}" },
+            "url": "{{baseUrl}}/bookings"
+          },
+          "event": [{ "listen": "test", "script": { "type": "text/javascript", "exec": [
+            "pm.test('200 OK & Number Plate assigned', () => {",
+            "  pm.response.to.have.status(200);",
+            "  const bk = pm.response.json().booking;",
+            "  pm.collectionVariables.set('booking_id', bk.booking_id);",
+            "  pm.expect(bk.number_plate).to.be.a('string').and.not.empty;",
+            "});"
+          ]}}]
+        },
+        {
+          "name": "Customer Initiates Return Bike -> Sends to Admin In-Return Queue",
+          "request": {
+            "method": "POST",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "body": { "mode": "raw", "raw": "{\n  \"actual_hours\": 4.0\n}" },
+            "url": "{{baseUrl}}/bookings/{{booking_id}}/initiate-return"
+          }
+        },
+        {
+          "name": "Admin Verifies Physical Return + Damage Cost (Added to Profit)",
+          "request": {
+            "method": "POST",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "body": { "mode": "raw", "raw": "{\n  \"returned\": true,\n  \"damage_cost\": 500,\n  \"notes\": \"Scratch inspection fee\"\n}" },
+            "url": "{{baseUrl}}/bookings/{{booking_id}}/verify-return"
+          }
+        },
+        {
+          "name": "403 Test: Individual Blocked From 110cc Community",
+          "request": {
+            "method": "POST",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "body": { "mode": "raw", "raw": "{\n  \"user_id\": \"USR101\",\n  \"user_type\": \"individual\",\n  \"bike_type\": \"110cc_community\",\n  \"booked_hours\": 2\n}" },
+            "url": "{{baseUrl}}/bookings"
+          },
+          "event": [{ "listen": "test", "script": { "type": "text/javascript", "exec": [
+            "pm.test('403 Enforced', () => pm.response.to.have.status(403));"
+          ]}}]
+        },
+        {
+          "name": "403 Test: Community Blocked From Regular 440cc",
+          "request": {
+            "method": "POST",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "body": { "mode": "raw", "raw": "{\n  \"user_id\": \"COM301\",\n  \"user_type\": \"community\",\n  \"bike_type\": \"440cc\",\n  \"booked_hours\": 2\n}" },
+            "url": "{{baseUrl}}/bookings"
+          },
+          "event": [{ "listen": "test", "script": { "type": "text/javascript", "exec": [
+            "pm.test('403 Enforced', () => pm.response.to.have.status(403));"
+          ]}}]
+        },
+        {
+          "name": "Return Bike & Apply Continuous-Use Wear",
+          "request": {
+            "method": "PUT",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "body": { "mode": "raw", "raw": "{\n  \"actual_hours\": 4.5\n}" },
+            "url": "{{baseUrl}}/bookings/{{booking_id}}/return"
+          }
+        },
+        {
+          "name": "List Active & Completed Bookings",
+          "request": { "method": "GET", "url": "{{baseUrl}}/bookings" }
+        }
+      ]
+    },
+    {
+      "name": "4. Maintenance (<50% Critical, AI Schedule, 5m Timer & Rs.100 Service)",
+      "item": [
+        {
+          "name": "AI Optimal Service Window Recommendation",
+          "request": { "method": "GET", "url": "{{baseUrl}}/maintenance/ai-schedule" }
+        },
+        {
+          "name": "Get Critical Below-50% Table (with CC & Number Plate)",
+          "request": { "method": "GET", "url": "{{baseUrl}}/maintenance/priority" },
+          "event": [{ "listen": "test", "script": { "type": "text/javascript", "exec": [
+            "pm.test('Critical list returned', () => {",
+            "  const d = pm.response.json();",
+            "  if (d.critical_below_50.length > 0) {",
+            "    pm.collectionVariables.set('service_bike_id', d.critical_below_50[0].bike_id);",
+            "  }",
+            "});"
+          ]}}]
+        },
+        {
+          "name": "Start 5-Min Service Bay (Single Bike)",
+          "request": { "method": "POST", "url": "{{baseUrl}}/maintenance/start/{{service_bike_id}}" }
+        },
+        {
+          "name": "Send All Critical Bikes to Service (Batch)",
+          "request": { "method": "POST", "url": "{{baseUrl}}/maintenance/start-all" }
+        },
+        {
+          "name": "Complete Fixed Rs.100 Service on Critical Bike",
+          "request": { "method": "POST", "url": "{{baseUrl}}/maintenance/complete/{{service_bike_id}}" }
+        }
+      ]
+    },
+    {
+      "name": "5. Fleet, 3 Pre-Existing Vendors Partial Payout & Pricing CRUD",
+      "item": [
+        { "name": "List Fleet (Searchable)", "request": { "method": "GET", "url": "{{baseUrl}}/bikes?limit=50" } },
+        { "name": "List 3 Vendors, Split & Amount Left", "request": { "method": "GET", "url": "{{baseUrl}}/vendors" } },
+        {
+          "name": "Pay Custom Partial Amount to Vendor V001",
+          "request": {
+            "method": "POST",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "body": { "mode": "raw", "raw": "{\n  \"amount\": 15000\n}" },
+            "url": "{{baseUrl}}/vendors/V001/payout"
+          }
+        },
+        { "name": "Get Tier Pricing Matrix", "request": { "method": "GET", "url": "{{baseUrl}}/pricing" } },
+        { "name": "List Registered Users", "request": { "method": "GET", "url": "{{baseUrl}}/users" } }
+      ]
+    }
+  ]
+}

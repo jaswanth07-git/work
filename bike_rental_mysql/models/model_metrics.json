@@ -1,0 +1,137 @@
+{
+  "trained_at": "2026-12-07 11:55:54",
+  "random_seed": 42,
+  "datasets_used": {
+    "hour_csv_rows": 17379,
+    "bergen_csv_trips": 467861,
+    "bergen_avg_duration_min": 10.27
+  },
+  "correlation_pruning": {
+    "dropped_features": [
+      "atemp",
+      "mnth",
+      "windspeed",
+      "instant",
+      "dteday"
+    ],
+    "reason": "Removed 0.988 multicollinearity (temp vs atemp) and 0.830 redundancy (season vs mnth) while merging empirical bergen.csv ride durations."
+  },
+  "demand_forecasting": {
+    "random_forest": {
+      "rmse": 45.722,
+      "mae": 28.125,
+      "r2": 0.934
+    },
+    "hist_gradient_boosting": {
+      "rmse": 39.796,
+      "mae": 24.494,
+      "r2": 0.95
+    },
+    "extra_trees": {
+      "rmse": 42.038,
+      "mae": 25.406,
+      "r2": 0.9442
+    },
+    "ensemble": {
+      "rmse": 40.125,
+      "mae": 24.383,
+      "r2": 0.9492
+    },
+    "linear_regression_baseline": {
+      "rmse": 84.971,
+      "mae": 61.514,
+      "r2": 0.772
+    },
+    "casual_submodel": {
+      "rmse": 14.961,
+      "mae": 8.725,
+      "r2": 0.9026
+    },
+    "registered_submodel": {
+      "rmse": 34.063,
+      "mae": 20.472,
+      "r2": 0.9474
+    },
+    "chronological_split": "70% Train / 15% Validation / 15% Held-Out Future Test",
+    "chronological_validation": {
+      "weekday_hour_baseline": {
+        "rmse": 167.151,
+        "mae": 125.933,
+        "r2": 0.4393
+      },
+      "linear_regression": {
+        "rmse": 126.47,
+        "mae": 105.078,
+        "r2": 0.679
+      },
+      "random_forest": {
+        "rmse": 75.254,
+        "mae": 50.46,
+        "r2": 0.8864
+      },
+      "extra_trees": {
+        "rmse": 72.085,
+        "mae": 45.65,
+        "r2": 0.8957
+      },
+      "hist_gradient_boosting": {
+        "rmse": 62.128,
+        "mae": 41.238,
+        "r2": 0.9225
+      },
+      "ensemble": {
+        "rmse": 63.871,
+        "mae": 41.918,
+        "r2": 0.9181
+      }
+    },
+    "chronological_future_test": {
+      "weekday_hour_baseline": {
+        "rmse": 150.223,
+        "mae": 103.998,
+        "r2": 0.5123
+      },
+      "linear_regression": {
+        "rmse": 119.184,
+        "mae": 89.373,
+        "r2": 0.693
+      },
+      "random_forest": {
+        "rmse": 92.869,
+        "mae": 65.117,
+        "r2": 0.8136
+      },
+      "extra_trees": {
+        "rmse": 73.276,
+        "mae": 48.183,
+        "r2": 0.884
+      },
+      "hist_gradient_boosting": {
+        "rmse": 69.049,
+        "mae": 45.945,
+        "r2": 0.897
+      },
+      "ensemble": {
+        "rmse": 72.76,
+        "mae": 49.101,
+        "r2": 0.8856
+      }
+    }
+  },
+  "predictive_maintenance": {
+    "wear_predictor_rf": {
+      "rmse": 0.175,
+      "mae": 0.114,
+      "r2": 0.9596
+    },
+    "service_classifier_gb": {
+      "accuracy": 0.9925,
+      "precision": 0.9774,
+      "recall": 0.9774,
+      "f1": 0.9774
+    },
+    "service_cost_per_bike_inr": 100.0,
+    "critical_threshold_pct": 50.0,
+    "assumption_note": "Synthesized around 4,000 real bergen.csv durations + continuous-ride physics rules because CSV logs omit internal mechanic wear %."
+  }
+}

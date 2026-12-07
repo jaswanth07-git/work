@@ -1,0 +1,69 @@
+{
+  "generated_at": "2026-12-07 15:53:32",
+  "files": {
+    "app/db.py": {
+      "size_bytes": 9099,
+      "sha256": "c007ca717456d69204536cf5b415e99796d8582c9f4063c3e9f7e89dc32c1f28"
+    },
+    "app/main.py": {
+      "size_bytes": 138334,
+      "sha256": "445d63cc31a8d7fdbd91c6677e5e000d548ea15fede023aec78845068f84f9b0"
+    },
+    "schema.sql": {
+      "size_bytes": 11709,
+      "sha256": "d03110efad6ecb230d25d811db9b65d7521aeae7736b1429ddf2b378dc3656d7"
+    },
+    "train_models.py": {
+      "size_bytes": 38758,
+      "sha256": "bb0ba1ee8fbf13ff8aa2ffab8d76c4316703cd927e822e28638fbc3287f7c0b6"
+    },
+    "seed_demo_fleet.py": {
+      "size_bytes": 5058,
+      "sha256": "c61be34097a5c168eb64e31b6117ea7583cb362a65e2cf4aef59e19cf8ef2eb8"
+    },
+    "verify_all_endpoints.py": {
+      "size_bytes": 4440,
+      "sha256": "4e6086f1ebe3b12ecfb385ec7373bcb0fd629654edc1365f0bccc4daf95090a4"
+    },
+    "requirements.txt": {
+      "size_bytes": 291,
+      "sha256": "e8abed30abcda6d6ef7cf5e0f0dbfe6adc2df166c991c694f7c2f036a27bf3a8"
+    },
+    "frontend/customer.html": {
+      "size_bytes": 26081,
+      "sha256": "75443ea503d51d4a044288eed43955b0997abaffd8ff7a20c7e69fcf90d44bed"
+    },
+    "frontend/customer.js": {
+      "size_bytes": 33312,
+      "sha256": "aa474021ec26da336a4a69bb4f9f4c8f23b6f8d7ca0818fc015066b0078e31a4"
+    },
+    "frontend/dashboard.html": {
+      "size_bytes": 52492,
+      "sha256": "730f7369df3f97afcacd1e0c7ec1ffb5787c130eab1621a9f1c2b756da356c0f"
+    },
+    "frontend/dashboard.js": {
+      "size_bytes": 61769,
+      "sha256": "37c1c41d19c582997e6e52152397a0c51a26920f476abe882fea158a2d4ab724"
+    },
+    "frontend/index.html": {
+      "size_bytes": 383,
+      "sha256": "3198368c242a34738af7f1007a44be6e3e3c2a0bf069f5d24ddf99bf1618ff18"
+    },
+    "frontend/vendor/chart.umd.min.js": {
+      "size_bytes": 205222,
+      "sha256": "0e2326c6868072bec1592760c6729043caeea2960a2b46cee6a2192aac6abff0"
+    },
+    "models/model_metrics.json": {
+      "size_bytes": 3222,
+      "sha256": "68fec91d56424bb97f47c84a7d2e5f17bb56389ab9aad38bf3ece465ab8a7981"
+    },
+    "models/bergen_hourly_profile.json": {
+      "size_bytes": 5429,
+      "sha256": "d4feba4d3adc0f995779aa6df9f293be8d7b5ec0966b24a66c3baeed195abfbd"
+    },
+    "models/baseline_weekday_hour.json": {
+      "size_bytes": 1013,
+      "sha256": "12a19259bceaa7ada7db6dcd4e34708a72806b9200ad1b00d6f6a612efd297f7"
+    }
+  }
+}
